@@ -1,5 +1,3 @@
-# Write a Module
-
 ## Get Started
 Simple example `modules/hellp.py`:
 ```python
