@@ -1,3 +1,5 @@
+## [Source code](https://github.com/antfu/botbullet/blob/master/botbullet/botbullet.py)
+
 ## Get started
 ```python
 from botbullet import Botbullet
