@@ -3,7 +3,7 @@
 - [[Configures]]
 
 ### [[Modules]]
-- [Built-in Modules](https://github.com/antfu/botbullet/tree/master/modules)
+- [[Built-in Modules]]
 - [[Write a Module]]
 
 ### API
