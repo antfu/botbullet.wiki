@@ -1,3 +1,5 @@
-Botbullet use modules which is fully customizable to enrich applications. 
+Botbullet use fully customizable modules to enrich applications. 
 
-You can easily use [[built-in modules]] by modifying the [[configures]] or even [write modules](Write a Module) by yourself.
+We already made some useful [[built-in modules]] available to use. To enable/disable them, you may need to modify the [[configures]].
+
+You may also want to [[write a module]] by yourself.
