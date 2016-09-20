@@ -5,9 +5,9 @@ from botbullet import Module
 
 # Create a custom module
 class HelloModule(Module):
-    def __init__(self):
+    def __init__(self, **kw):
         # Set the command of this module to 'hello'
-        super().__init__('hello')
+        super().__init__('hello', **kw)
 
     # Handle incoming pushes which start with 'hello' command
     def handler(self, body, push):
@@ -42,6 +42,42 @@ def handler(self, body, push):
     else:
         push.reply(body)
 ```
+
+## Module Configures
+Module configures allows you to get/set configures for current module. You can access it in `self.configures`. 
+
+The configures object is warped by [antfu/biconfigs](/antfu/biconfigs). Which well sync object value to configures file automatically. So you don't have to worry about how it saves.
+
+The configures will save in [[configures]].
+
+**Example:**
+```python
+def handler(self, body, push):
+    last_handler_time = self.configures.get('last_handle_time', 0)
+    # Handling the push...
+    self.configures['last_handle_time'] = time.time()
+```
+
+## Helps 
+Pass *`help`* and/or *`helps`* patamters to `super().__init__`
+
+**Example:**
+```python
+class HelloModule(Module):
+    def __init__(self, **kw):
+        super().__init__('hello', help='A simple module example.', **kw)
+```
+
+## Alias 
+Pass *`alias`* patamter to `super().__init__`
+
+**Example:**
+```python
+class HelloModule(Module):
+    def __init__(self, **kw):
+        super().__init__('hello', alias=['hey', 'hi'], **kw)
+```
+Now the `HelloModule` will handle pushes starts with *`hello`*, *`hey`* or *`hi`*.
 
 ## Chain of Responsibility (CoR) Handling
 *To be implement...*
