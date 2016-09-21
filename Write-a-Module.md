@@ -5,9 +5,8 @@ from botbullet import Module
 
 # Create a custom module
 class HelloModule(Module):
-    def __init__(self, **kw):
-        # Set the command of this module to 'hello'
-        super().__init__('hello', **kw)
+    # Set the command of this module to 'hello'
+    name = 'hello'
 
     # Handle incoming pushes which start with 'hello' command
     def handler(self, body, push):
@@ -59,25 +58,30 @@ def handler(self, body, push):
 ```
 
 ## Helps 
-Pass *`help`* and/or *`helps`* patamters to `super().__init__`
+Simply add class-wide properties *`help`* and/or *`helps`* to your module.
 
 **Example:**
 ```python
 class HelloModule(Module):
-    def __init__(self, **kw):
-        super().__init__('hello', help='A simple module example.', **kw)
+    name = 'hello'
+    help = 'A simple module example.'
+
+    # Other funcs...
 ```
 
 ## Alias 
-Pass *`alias`* patamter to `super().__init__`
+Simply add class-wide property *`alias`* patamter to your module.
 
 **Example:**
 ```python
 class HelloModule(Module):
-    def __init__(self, **kw):
-        super().__init__('hello', alias=['hey', 'hi'], **kw)
+    name = 'hello'
+    # Set alias
+    alias = ['hey', 'hi']
+
+    # Other funcs...
 ```
-Now the `HelloModule` will handle pushes starts with *`hello`*, *`hey`* or *`hi`*.
+Now the `HelloModule` will handle pushes start with *`hello`*, *`hey`* or *`hi`*.
 
 ## Chain of Responsibility (CoR) Handling
 *To be implement...*
